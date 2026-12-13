@@ -153,7 +153,7 @@ The charge current is **not** controlled by the ESP32. It's whatever is set on t
 Requires [PlatformIO](https://platformio.org/). It uses the pioarduino platform (Arduino-ESP32 core 3.x), which the ESP-NOW callback signature needs.
 
 ```bash
-git clone https://github.com/<your-username>/esp32-lipo-charger.git
+git clone https://github.com/AdithyanAS-20/esp32-lipo-charger.git
 cd esp32-lipo-charger
 cp include/secrets.example.h include/secrets.h   # edit WiFi + drone MAC
 pio run -t upload
@@ -185,7 +185,7 @@ git init
 git add .
 git commit -m "Initial commit: ESP32 LiPo charge controller"
 git branch -M main
-git remote add origin https://github.com/<your-username>/esp32-lipo-charger.git
+git remote add origin https://github.com/AdithyanAS-20/esp32-lipo-charger.git
 git push -u origin main
 ```
 
