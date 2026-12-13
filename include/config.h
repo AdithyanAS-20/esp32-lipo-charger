@@ -4,7 +4,10 @@
 // ═══════════════════════════════════════════════════════════════════════════
 #define CELL_COUNT      6          // 3, 4, 5 or 6
 #define PACK_LABEL      "15000mAh" // log text only
-
+// ── WiFi and drone (EDIT THESE) ──
+#define WIFI_SSID_VALUE "your-ssid"
+#define WIFI_PASS_VALUE "your-password"
+#define DRONE_MAC {0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
 // ── Pins ────────────────────────────────────────────────────────────────────
 #define PIN_SSR         26         // SSR input (charger power)
 #define PIN_OPTO        33         // optocoupler LED (iMAX START button)
