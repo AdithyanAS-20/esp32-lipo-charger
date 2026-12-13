@@ -20,8 +20,7 @@ esp32-lipo-charger/
 ├── src/main.cpp
 ├── include/
 │   ├── config.h             <- CELL_COUNT, thresholds, pins, timing
-│   ├── dashboard.h          <- web log page
-│   └── secrets.example.h    <- copy to secrets.h (git-ignored)
+│   └── dashboard.h          <- web log page
 ├── LICENSE
 └── README.md
 ```
@@ -152,19 +151,26 @@ The charge current is **not** controlled by the ESP32. It's whatever is set on t
 
 Requires [PlatformIO](https://platformio.org/). It uses the pioarduino platform (Arduino-ESP32 core 3.x), which the ESP-NOW callback signature needs.
 
-```bash
-git clone https://github.com/AdithyanAS-20/esp32-lipo-charger.git
-cd esp32-lipo-charger
-cp include/secrets.example.h include/secrets.h   # edit WiFi + drone MAC
-pio run -t upload
-pio device monitor
-```
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/AdithyanAS-20/esp32-lipo-charger.git
+   cd esp32-lipo-charger
+   ```
+2. Open `include/config.h` and set your WiFi SSID, WiFi password and drone MAC (`WIFI_SSID_VALUE`, `WIFI_PASS_VALUE`, `DRONE_MAC`).
+3. Build and flash:
+   ```bash
+   pio run -t upload
+   pio device monitor
+   ```
+
+> Don't commit your real WiFi password. If you fork this repo, run `git update-index --skip-worktree include/config.h` after editing it.
+
 
 On boot the serial monitor prints the dashboard address (`http://<ip>`). The same log is on the page, and on UDP port 12345 (for example `nc -ul 12345`).
 
 ## First-run checklist
 
-1. Edit `include/secrets.h`, then flash with the pack disconnected.
+1. Set your WiFi and drone MAC in `include/config.h`, then flash with the pack disconnected.
 2. Confirm the charger settings and memory slot.
 3. Connect pack, then INA219 sense wire.
 4. Compare the log voltage with a multimeter. A 0.1 V error shifts the stop point by 0.1 V.
@@ -176,20 +182,6 @@ On boot the serial monitor prints the dashboard address (`http://<ip>`). The sam
 - The INA219 reads voltage only here. A sense wire on the balance lead gives no charge current. For current logging, put the shunt in the main charge lead.
 - WiFi is connected once in `setup()`. If the hotspot drops, the web log stops but charge control continues.
 - ESP-NOW and WiFi share a channel. The drone must be on the same channel as the router/hotspot.
-
-## Pushing to GitHub
-
-```bash
-cd esp32-lipo-charger
-git init
-git add .
-git commit -m "Initial commit: ESP32 LiPo charge controller"
-git branch -M main
-git remote add origin https://github.com/AdithyanAS-20/esp32-lipo-charger.git
-git push -u origin main
-```
-
-`include/secrets.h` is git-ignored, so your WiFi password stays out of the repo.
 
 ## License
 
