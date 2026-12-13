@@ -7,7 +7,6 @@
 #include <Adafruit_INA219.h>
 
 #include "config.h"
-#include "secrets.h"      // copy include/secrets.example.h -> include/secrets.h
 #include "dashboard.h"
 
 const char* WIFI_SSID = WIFI_SSID_VALUE;
