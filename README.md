@@ -46,7 +46,7 @@ All grounds are common **except** the optocoupler output side, which stays isola
 
 | INA219 | ESP32 |
 |---|---|
-| VCC | 3.3 V |
+| VCC | 5 V |
 | GND | GND |
 | SDA | GPIO21 |
 | SCL | GPIO22 |
@@ -96,7 +96,7 @@ Connect the sense wire only after the pack is plugged in. Don't hot-plug it.
 
 ## Charger setup (iMAX B6 style)
 
-1. Mode: **LiPo BALANCE** (use the balance lead).
+1. Mode: **LiPo CHARGE** (use the balance lead).
 2. Current: set to your charge rate (example: **1.0 A**).
 3. Voltage: set the pack type for your cell count (table below).
 4. Save it in a **battery memory slot**, so a power cycle from the SSR doesn't lose it.
